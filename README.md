@@ -76,20 +76,20 @@ omarchy plugin add https://github.com/MariusGhizdavet/omarchy-things --enable
 ```
 
 `omarchy plugin add` clones the repo into
-`~/.config/omarchy/plugins/mghizdavet.things/`; without `--enable` it stays
+`~/.config/omarchy/plugins/io.github.mariusghizdavet.things/`; without `--enable` it stays
 disabled so you can read the code first, and `omarchy plugin enable
-mghizdavet.things` turns it on afterwards.
+io.github.mariusghizdavet.things` turns it on afterwards.
 
 Then put it in the bar, if it is not there already:
 
 ```sh
-omarchy bar move mghizdavet.things --section right
+omarchy bar move io.github.mariusghizdavet.things --section right
 ```
 
 ## Update
 
 ```sh
-omarchy plugin update mghizdavet.things
+omarchy plugin update io.github.mariusghizdavet.things
 omarchy-restart-shell
 ```
 
@@ -113,10 +113,10 @@ keeping.
 ## Remove
 
 ```sh
-omarchy plugin remove mghizdavet.things
+omarchy plugin remove io.github.mariusghizdavet.things
 ```
 
-That deletes `~/.config/omarchy/plugins/mghizdavet.things/`. The widget keeps
+That deletes `~/.config/omarchy/plugins/io.github.mariusghizdavet.things/`. The widget keeps
 no state of its own outside that directory — everything it shows lives in
 Things Cloud and in the CLI's own cache — so nothing else is left behind.
 To remove the CLI as well:
@@ -291,7 +291,7 @@ and delete.
 written to `shell.json` as the full name, so the file stays readable.
 
 Everything else lives in `~/.config/omarchy/shell.json` and is set with
-`omarchy bar set mghizdavet.things <key> <value>`:
+`omarchy bar set io.github.mariusghizdavet.things <key> <value>`:
 the view the panel opens on, refresh
 interval on mains and on
 battery, how many days of Logbook to load, where quick-add puts a new task,

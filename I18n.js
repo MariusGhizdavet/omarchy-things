@@ -9,7 +9,7 @@
 // fiindcă selectul din setări stochează numele afișat, iar cine editează
 // fișierul de mână scrie codul.
 //
-// Aceleași zece limbi și aceeași structură ca la mghizdavet.rss, ca cele două
+// Aceleași zece limbi și aceeași structură ca la io.github.mariusghizdavet.rss, ca cele două
 // plugin-uri să se citească la fel. Adăugarea unei limbi înseamnă o intrare în
 // LIMBI, un dicționar în TEXTE, zilele și lunile ei, și — dacă are reguli
 // proprii — o ramură în indexPlural. Cuvintele pe care le acceptă câmpul de

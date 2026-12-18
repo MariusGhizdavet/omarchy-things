@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.UPower
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "I18n.js" as I18n
@@ -27,7 +28,7 @@ import "I18n.js" as I18n
 // limba dată de setarea `language` („Auto" = limba sistemului).
 Panel {
   id: root
-  moduleName: "mghizdavet.things"
+  moduleName: "io.github.mariusghizdavet.things"
   ipcTarget: "things"
   // manageIpc: false ca panoul să dețină el singurul IpcHandler pe care ținta
   // îl permite — avem nevoie de el pentru metodele de mai jos, care fac
@@ -119,16 +120,16 @@ Panel {
   property var stariLocale: ({})
   property var ascunse: ({})
 
-  readonly property color culoareText: bar ? bar.foreground : Color.foreground
-  readonly property color culoareUrgent: bar ? bar.urgent : Color.urgent
+  readonly property color culoareText: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color culoareUrgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color culoareSlaba: Qt.darker(culoareText, 1.5)
   readonly property string fontulBarei: bar ? bar.fontFamily : Style.font.family
 
   readonly property color umplereHover: bar
-    ? Style.hoverFillFor(bar.foreground, Color.accent)
+    ? Style.hoverFillFor(bar.foreground, Commons.Color.accent)
     : "transparent"
   readonly property color umplereSelectata: bar
-    ? Style.selectedFillFor(bar.foreground, Color.accent)
+    ? Style.selectedFillFor(bar.foreground, Commons.Color.accent)
     : "transparent"
 
   // Instantaneul cu modificările optimiste aplicate. Se copiază doar când
@@ -1242,7 +1243,7 @@ Panel {
                 + String(Model.numara(root.instantaneuEfectiv, modelData))
               selected: aleasa
               foreground: root.culoareText
-              accent: Color.accent
+              accent: Commons.Color.accent
               fontFamily: root.fontulBarei
               fontSize: Style.font.bodySmall
               iconSize: Style.font.body
@@ -1258,7 +1259,7 @@ Panel {
             tooltipText: I18n.t(root.limba, "action.search")
             selected: root.mod === "search"
             foreground: root.culoareText
-            accent: Color.accent
+            accent: Commons.Color.accent
             fontFamily: root.fontulBarei
             fontSize: Style.font.bodySmall
             iconSize: Style.font.body
@@ -1336,7 +1337,7 @@ Panel {
             id: campAdaugare
             width: parent.width
             foreground: root.culoareText
-            accent: Color.accent
+            accent: Commons.Color.accent
             font.family: root.fontulBarei
             font.pixelSize: Style.font.body
             verticalPadding: Style.space(5)
@@ -1414,7 +1415,7 @@ Panel {
           visible: root.mod === "search"
           height: visible ? implicitHeight : 0
           foreground: root.culoareText
-          accent: Color.accent
+          accent: Commons.Color.accent
           font.family: root.fontulBarei
           font.pixelSize: Style.font.body
           verticalPadding: Style.space(5)
@@ -1639,7 +1640,7 @@ Panel {
         //
         // Limba e singura setare care merită un loc în panou: celelalte se
         // pun o dată și se uită, dar limba vrei s-o poți încerca. Fără ea,
-        // singura cale ar fi `omarchy bar set mghizdavet.things language
+        // singura cale ar fi `omarchy bar set io.github.mariusghizdavet.things language
         // "Română"` — corectă, dar de negăsit.
         Column {
           width: parent.width
@@ -1664,7 +1665,7 @@ Panel {
                 required property var modelData
                 text: modelData.scurt
                 foreground: root.culoareText
-                accent: Color.accent
+                accent: Commons.Color.accent
                 fontFamily: root.fontulBarei
                 fontSize: Style.font.caption
                 horizontalPadding: Style.spacing.md
@@ -1745,7 +1746,7 @@ Panel {
           : ""
         cancelText: I18n.t(root.limba, "confirm.deleteCancel")
         confirmText: I18n.t(root.limba, "confirm.deleteOk")
-        background: Color.popups.background
+        background: Commons.Color.popups.background
         foreground: root.culoareText
         fontFamily: root.fontulBarei
 
@@ -2383,7 +2384,7 @@ Panel {
             required property var modelData
             text: I18n.t(root.limba, modelData.cheie)
             foreground: root.culoareText
-            accent: Color.accent
+            accent: Commons.Color.accent
             fontFamily: root.fontulBarei
             fontSize: Style.font.bodySmall
             bordered: true
@@ -2409,7 +2410,7 @@ Panel {
           id: campData
           width: parent.width
           foreground: root.culoareText
-          accent: Color.accent
+          accent: Commons.Color.accent
           font.family: root.fontulBarei
           font.pixelSize: Style.font.bodySmall
           verticalPadding: Style.space(4)
@@ -2512,7 +2513,7 @@ Panel {
         id: campMutare
         width: parent.width
         foreground: root.culoareText
-        accent: Color.accent
+        accent: Commons.Color.accent
         font.family: root.fontulBarei
         font.pixelSize: Style.font.bodySmall
         verticalPadding: Style.space(4)
@@ -2546,7 +2547,7 @@ Panel {
             text: modelData.titlu
             iconText: modelData.fel === "inbox" ? "󰚇" : (modelData.fel === "area" ? "󰙅" : "󰉖")
             foreground: root.culoareText
-            accent: Color.accent
+            accent: Commons.Color.accent
             fontFamily: root.fontulBarei
             fontSize: Style.font.bodySmall
             iconSize: Style.font.bodySmall
@@ -2595,7 +2596,7 @@ Panel {
         readonly property bool focalizat: activeFocus
         readonly property var specRama: Border.controlSpec(
           focalizat ? "focus" : (hovered ? "hover-cursor" : "normal"),
-          root.culoareText, Color.accent)
+          root.culoareText, Commons.Color.accent)
 
         // Crește cu textul, între patru rânduri și cam zece: mai jos nu merită
         // o casetă, mai sus ar împinge lista afară din panou.
@@ -2610,7 +2611,7 @@ Panel {
         font.family: root.fontulBarei
         font.pixelSize: Style.font.body
         color: root.culoareText
-        selectionColor: Style.selectionFillFor(root.culoareText, Color.accent)
+        selectionColor: Style.selectionFillFor(root.culoareText, Commons.Color.accent)
         selectedTextColor: root.culoareText
         placeholderTextColor: Qt.darker(root.culoareText, 1.6)
 
@@ -2621,7 +2622,7 @@ Panel {
 
         background: BorderSurface {
           color: Style.controlFill(campNotite.focalizat, campNotite.hovered,
-                                   root.culoareText, Color.accent)
+                                   root.culoareText, Commons.Color.accent)
           borderSpec: campNotite.specRama
           radius: Style.cornerRadius
         }
@@ -2682,7 +2683,7 @@ Panel {
         id: campItem
         width: parent.width
         foreground: root.culoareText
-        accent: Color.accent
+        accent: Commons.Color.accent
         font.family: root.fontulBarei
         font.pixelSize: Style.font.body
         verticalPadding: Style.space(5)
@@ -2729,7 +2730,7 @@ Panel {
         id: campRedenumire
         width: parent.width
         foreground: root.culoareText
-        accent: Color.accent
+        accent: Commons.Color.accent
         font.family: root.fontulBarei
         font.pixelSize: Style.font.body
         verticalPadding: Style.space(5)
